@@ -1,10 +1,14 @@
 # データの自動テスト
 
-編集・管理するデータが正しい形式になっているか・更新前後で整合性が保たれているかは重要な関心事項です。一方でそれを手作業で確認するのは難しいため、GitHub Actionsを用いてテストを自動化しています。
+編集・管理するデータが正しい形式になっているか・更新前後で整合性が保たれているかは重要な関心事項です。一方でそれを手作業で確認するのは難しいため、GitHub Actionsを用いてテストを自動化しています。  
+  
+テストの結果は[リポジトリトップページのREADME](https://github.com/Seo-4d696b75/station_database)上部のバッジでも表示されます。
 
 ## データ形式のテスト
+![](https://github.com/Seo-4d696b75/station_database/workflows/format-test/badge.svg)   
+  
  駅・路線の各フィールドが[データの形式](https://github.com/Seo-4d696b75/station_database/wiki/DataFormat)で定義された通りか形式的に確認する。  
-[ymlファイル](https://github.com/Seo-4d696b75/station_database/blob/master/.github/workflows/test_format.yml)  
+[ymlファイル](https://github.com/Seo-4d696b75/station_database/blob/master/.github/workflows/test_format.yml)   
 - 起動タイミング：データ更新用ブランチ`update`へのpush
 - 確認事項
     - 欠損の有無
@@ -16,6 +20,8 @@
 
 
 ## データ整合性のテスト
+![](https://github.com/Seo-4d696b75/station_database/workflows/consistency-test/badge.svg)  
+  
 新駅の登場や登録路線の変更等で駅・路線の`code`が変化する場合もあるため、`code`はデータ更新前後で保存される保証がない。駅メモ上で同一の駅や路線でも`code`が変化してしまうので、別途識別子`id`を独自に定義している。更新前後における`id`整合性を確認するテスト。  
 [ymlファイル](https://github.com/Seo-4d696b75/station_database/blob/master/.github/workflows/test_consistency.yml)  
 - 起動タイミング：`master`ブランチ<=`update`のpull-request
