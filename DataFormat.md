@@ -16,7 +16,7 @@
 
 ## 路線データの仕様
 
-line.jsonの配列の各要素、data.jsonの配列`lines`の各要素、line/{路線コード}.jsonのオブジェクトは路線のデータを表す。
+line.jsonの配列の各要素、data.jsonの配列`lines`の各要素、`line/${路線コード}.json`のオブジェクトは路線のデータを表す。
 
 **データ要素の属性**  
 |名前|値の型|値の内容|欠損の有無|備考|line.json|data.json|line/\*.json|  
@@ -50,9 +50,10 @@ line.jsonの配列の各要素、data.jsonの配列`lines`の各要素、line/{�
 <a name="3">**注3**<a/>:  駅メモ上では単一路線であるが実際は複数の路線区分を含む場合、複数の駅ナンバリングの情報を持つため配列構造である。駅ナンバリングが未設定の場合は欠損（大きさ0の配列）である。  
 
 **駅ナンバリングの属性**  
+駅ナンバリングの値は`${路線記号}${駅番号}`で構成される。
 |名前|型|値|欠損|備考|  
 |:--|:--|:--|:--|:--|  
-|index|文字列|あり|原則数字であるが記号を含む場合もあるため文字列|  
+|index|文字列|番号|あり|原則数字であるが記号を含む場合もあるため文字列|  
 |symbol|文字列|路線記号|あり|路線に`symbol`が定義されている場合は省略[（注4）](#4)|  
 |color|文字列|路線のカラー|あり|路線に`color`が定義されている場合は省略[（注4）](#4)|  
 
@@ -73,7 +74,7 @@ line.jsonの配列の各要素、data.jsonの配列`lines`の各要素、line/{�
 <a name="5">**注5**<a/>: 始点・終点が持つ文字列タグで各ポリラインが接続している頂点を指定する。つまり、同じタグを持つ始点・終点において他のポリラインと接続していることを表現する。本来の構造は無向グラフであるが、データ表現の都合上始点・終点と呼んでいる。  
 <a name="6">**注6**<a/>: スケール`10^-5`を乗算した値を順に`lat`まはた`lng`に加算した累積値でポリラインを成す点の緯度経度を計算できる。  
 （例）大きさ`size`のポリラインの各座標点 `lat[i],lng[i] (i=1..size)`を計算する  
-```
+```java
 double lat; //始点の緯度
 double lng; //始点の経度
 double scale = 1.0 / 100000;
@@ -197,19 +198,26 @@ APIの返答結果は配列`results`であるが、初めの結果`results[0]`�
 **データ構造**  
 木構造であり各頂点（Node）から成る  
 
-```
-Node
+```javascript:tree_node.js
+//Node
+{
   station: この頂点が表す駅
   depth: 頂点の深さ（根を0とする）
   left: 左側の子頂点
   right: 右側の子頂点
+};
 ```
 
 **データの検索**  
 根（root）に対応する頂点から始め`node.depth`によって緯度・経度を比較しながら探索を進める。
 
-```
-function search(lat: 現在地の緯度, lng: 現在地の経度, node: 現在探索中の頂点) {
+```javascript:search.js
+/**
+ * @param lat {number} 現在地の緯度
+ * @param lng {number} 現在地の経度
+ * @param node {any} 現在探索中の頂点
+ */
+function search(lat, lng, node) {
     // 中略
     if ( node.depth % 2 == 0 ){
         search(lat, lng, lng < node.lng ? node.left : node.right)
@@ -222,8 +230,8 @@ function search(lat: 現在地の緯度, lng: 現在地の経度, node: 現在�
 ### データ仕様
 駅コード`root`が指す駅がこのKd-treeの根である。根も含めすべての頂点（駅）が配列`node_list`に定義される。 
  
+`out/tree.json`
 ```
-file: out/tree.json
 {
   "root":10000,
   "node_list":[
@@ -235,8 +243,8 @@ file: out/tree.json
 
 一方で、`out/tree/*.json, out/data.json`ではデータ節約を目的にKd-treeをいくつかの部分木`segment`に分割して表現している。各`segment`には一意な識別子`name`が与えられ、根に該当する`segment`は`"name":"root"`である。下の例のように、頂点オブジェクトに`segment`が定義されている場合は、その`name`で指定される別の部分木が下に続くことを示す。  
 
+`out/tree/segment_name.json`
 ```
-file: out/tree/segment_name.json
 {
   "name":"segment_name",
   "root":10000,
@@ -249,8 +257,8 @@ file: out/tree/segment_name.json
 }
 ```
 
+`out/tree/segment_name2.json`
 ```
-file: out/tree/segment_name2.json
 {
   "name":"segment_name2",
   "root":10001,
@@ -275,8 +283,8 @@ file: out/tree/segment_name2.json
 
 ## out/data.json の仕様
 
+`out/data.json`
 ```
-file: out/data.json
 {
   "stations":[
     駅データのリスト
