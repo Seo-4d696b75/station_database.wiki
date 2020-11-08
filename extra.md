@@ -1,6 +1,6 @@
 # Extra
 
-[`extra`ブランチ参照](https://github.com/Seo-4d696b75/station_database/extra)
+[`extra`ブランチ参照](/Seo-4d696b75/station_database/tree/extra)
 
 ## 廃線追加
 
