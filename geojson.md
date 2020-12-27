@@ -49,6 +49,9 @@
 }
 ```
 
+**注意**  
+一部の駅でボロノイ分割範囲が閉じていない（全体の分割範囲の端に位置する）場合、`LineString`で表現する。
+
 ## 路線ポリライン
 ポリラインはグラフ構造であるため、各辺を`LineString`として表現する。ルートオブジェクトは`FeatureCollection`とし`"features"`は各辺を表す`"feature"`のリストである。
 ```json:polyline.json
