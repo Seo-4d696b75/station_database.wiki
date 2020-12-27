@@ -6,7 +6,8 @@
 |:--|:-:|:--|  
 |`out/station.json`|-|ルートの配列（JSONArray）の各要素|  
 |`out/data.json`|"stations"||  
-|`out/tree/*.json`|"node_list"||  
+|`out/line/${路線コード}.json`|"station_list"|["numbering"属性も含む場合あり](Seo-4d696b75/station_database/wiki/lines#路線に登録された駅データの詳細)|  
+|`out/tree/${segment_name}.json`|"node_list"|"segment"が定義された要素を除く（[詳細](/Seo-4d696b75/station_database/wiki/kdtree#%E3%83%87%E3%83%BC%E3%82%BF%E4%BB%95%E6%A7%98)）|  
 
 
 ## データ要素の属性  
