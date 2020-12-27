@@ -4,7 +4,7 @@
 配列の各要素（JSONObject）として表現される  
 |file|data|  
 |:--|:--|  
-|`line.json`|ルートの配列（JSONArray）の各要素|  
+|`out/line.json`|ルートの配列（JSONArray）の各要素|  
 |`out/data.json`|配列"lines"の各要素|    
 |`out/${路線コード}.json`|ルートオブジェクト|  
 
