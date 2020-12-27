@@ -4,4 +4,5 @@
 - [駅データ](/Seo-4d696b75/station_database/wiki/stations)
 - [路線データ](/Seo-4d696b75/station_database/wiki/lines)
 - [探索木データ](/Seo-4d696b75/station_database/wiki/kdtree)
+- [図形データ（GeoJSON）](/Seo-4d696b75/station_database/wiki/geojson)
 ### [テスト](/Seo-4d696b75/station_database/wiki/Test)
