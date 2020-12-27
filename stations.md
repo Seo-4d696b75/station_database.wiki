@@ -1,28 +1,33 @@
 # 駅データの仕様
 
-station.jsonの配列、data.jsonの配列`stations`、tree/\*.jsonの配列`node_list`の要素は駅データを表す。 
+## 対象データ
+配列の各要素（JSONObject）として表現される
+|file|key|備考|  
+|:--|:-:|:--|  
+|`out/station.json`|-|ルートの配列（JSONArray）の各要素|  
+|`out/data.json`|"stations"||  
+|`out/tree/*.json`|"node_list"||  
 
-**データ要素の属性**  
+
+## データ要素の属性  
 |名前|型|値の内容|欠損の有無|備考|  
 |:-:|:-:|:--|:--|:--|  
-|code|整数値|各駅に固有な値|なし|[詳細](#駅コードの決定), [`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
-|id|文字列|各駅に固有な値|なし|[`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
-|name|文字列|駅の名称 [詳細](#駅名称)|なし|駅メモ仕様のため重複なし|  
-|original_name|文字列|駅の名称 [詳細](#駅名称)|あり|`name`と同一の場合は省略|  
-|name_kana|文字列|駅の名称のひらがな表記|あり[（注9）](#9)|一部記号を含む [詳細](#名称のかな表記)|  
-|closed|真偽値|廃駅であるか|あり|falseの場合は省略|  
-|lng|浮動小数|[駅の所在経度](#駅の緯度経度の測定)|なし||  
-|lat|浮動小数|[駅の所在緯度](#駅の緯度経度の測定)|なし||  
-|prefecture|整数値|駅の所在都道府県|なし|[都道府県コード](/Seo-4d696b75/station_database/blob/master/src/prefecture.csv)|  
-|postal_code|文字列|[駅住所の郵便番号](#駅住所の決定)|なし|`[0-9]{3}-[0-9]{4}`の形式に従う|  
-|address|文字列|[駅の住所](#駅住所の決定)|なし||  
-|attr|文字列|駅の属性|あり[（注9）](#9)|'heat','cool','eco','unknown'のいずれか|  
-|lines|整数配列|駅の登録されている路線コードのリスト|なし|要素の個数は1以上|  
-|next|整数配列|[隣接する駅](#駅のボロノイ領域)コードのリスト|なし||  
+|code|Integer|各駅に固有な値|なし|[詳細](#駅コードの決定), [`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
+|id|String|各駅に固有な値|なし|[`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
+|name|String|駅の名称 [詳細](#駅名称)|なし|駅メモ仕様のため重複なし|  
+|original_name|String|駅の名称 [詳細](#駅名称)|あり|`name`と同一の場合は省略|  
+|name_kana|String|駅の名称のひらがな表記|なし|一部記号を含む [詳細](#名称のかな表記)|  
+|closed|Boolean|廃駅であるか|あり|falseの場合は省略|  
+|lng|Float|[駅の所在経度](#駅の緯度経度の測定)|なし||  
+|lat|Float|[駅の所在緯度](#駅の緯度経度の測定)|なし||  
+|prefecture|Integer|駅の所在都道府県|なし|[都道府県コード](/Seo-4d696b75/station_database/blob/master/src/prefecture.csv)|  
+|postal_code|String|[駅住所の郵便番号](#駅住所の決定)|なし|`[0-9]{3}-[0-9]{4}`の形式に従う|  
+|address|String|[駅の住所](#駅住所の決定)|なし||  
+|attr|String|駅の属性|あり[（注10）](#10)|`'heat','cool','eco','unknown'`のいずれか|  
+|lines|JSONArray\<Integer\>|駅の登録されている路線コードのリスト|なし|要素の個数は1以上|  
+|next|JSONArray\<Integer\>|[隣接する駅](#駅のボロノイ領域)コードのリスト|なし||  
 |voronoi|JSONObject|[駅のボロノイ分割領域](#駅のボロノイ領域)|なし||  
-|impl|真偽値|駅メモに実装された駅か|なし|データセット`extra`のみ|  
-
-<a name="9">**注9**<a/>: `impl=true`の駅では欠損なし。`impl=false`の中でも廃止年月が古いものは読み仮名の情報が少なく、開業時の官報等で確認したため欠損が多い。  
+|impl|Boolean|駅メモに実装された駅か|なし|データセット`extra`のみ|  
 
 <a name="10">**注10**<a/>: `impl=true`の駅では欠損なく`heat,cool,eco,unknown`のいずれかである。このうち`attr='unknown'`は`closed=true`と必要十分である。`impl=false`の場合は欠損。
 
