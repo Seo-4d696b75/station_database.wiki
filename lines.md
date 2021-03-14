@@ -1,29 +1,30 @@
 # 路線データの仕様
 
 ## 対象データ
-配列の各要素（JSONObject）として表現される  
-|file|data|  
-|:--|:--|  
-|`out/line.json`|ルートの配列（JSONArray）の各要素|  
-|`out/data.json`|配列"lines"の各要素|    
-|`out/${路線コード}.json`|ルートオブジェクト|  
+
+|format|file|data|  
+|:-:|:--|:--|  
+|JSON|`out/line.json`|ルートの配列の各要素|  
+|JSON|`out/data.json`|配列"lines"の各要素|    
+|JSON|`out/${路線コード}.json`|ルートオブジェクト|  
+|CSV|`out/line.csv`||  
 
 ## データ要素の属性   
-|名前|型|値の内容|欠損の有無|備考|line.json|data.json|line/\*.json|  
-|:-:|:-:|:--|:--|:--|:-:|:-:|:-:|  
-|code|Integer|各路線の識別子|なし|データセット内で一意 [詳細](#路線コード) [code,idの違い](/Seo-4d696b75/station_database/wiki/ids)|〇|〇|〇|  
-|id|String|各路線の識別子|なし|データセット内で一意 [code,idの違い](/Seo-4d696b75/station_database/wiki/ids)|〇|〇|〇|  
-|name|String|路線の名称|なし|駅メモ仕様のため重複なし|〇|〇|〇|  
-|name_kana|String|路線名称のひらがな表記|なし|括弧など記号も含む [詳細](/Seo-4d696b75/station_database/wiki/stations#名称のかな表記)|〇|〇|〇|  
-|name_formal|String|路線の正式名|あり|nameど一致の場合は省略|〇|〇|〇|  
-|closed|Boolean|廃線であるか|あり|falseの場合は省略|〇|〇|〇|  
-|symbol|String|路線記号|あり||〇|〇|〇|  
-|color|String|路線カラー|あり|RGBチャネルの順に`#[0-9A-F]{6}`|〇|〇|〇|  
-|company_code|Integer|事業者コード|あり|[事業者コードの詳細](https://ekidata.jp/doc/company.php)|〇|〇|〇|  
-|station_size|Integer|路線に登録された駅数|なし|`station_list`のサイズに一致|〇|〇|〇|  
-|station_list|JSONArray\<JSONObject\>|[登録されている駅情報のリスト](#路線に登録された駅データの詳細)|なし||×|〇|〇|  
-|polyline_list|JSONArray\<JSONObject\>|[路線ポリラインのリスト](#路線ポリラインデータの詳細)|あり|廃線または`impl=false`で欠損の場合あり|×|〇|〇|  
-|impl|Boolean|駅メモに実装された路線か|なし|データセット`extra`のみ|〇|〇|〇|  
+|名前|型|値の内容|備考|  
+|:-:|:-:|:--|:--|  
+|code|`int`|各路線の識別子|データセット内で一意 [詳細](#路線コード) [code,idの違い](/Seo-4d696b75/station_database/wiki/ids)|  
+|id|`string`|各路線の識別子|データセット内で一意 [code,idの違い](/Seo-4d696b75/station_database/wiki/ids)|  
+|name|`string`|路線の名称|駅メモ仕様のため重複なし|  
+|name_kana|`string`|路線名称のひらがな表記|括弧など記号も含む [詳細](/Seo-4d696b75/station_database/wiki/stations#名称のかな表記)|  
+|name_formal|`string\|undefined`|路線の正式名|nameど一致の場合は省略|  
+|closed|`boolean`|廃線であるか|falseの場合は省略|  
+|symbol|`string\|undefined`|路線記号||  
+|color|`string\|undefined`|路線カラー|RGBチャネルの順に`#[0-9A-F]{6}`|  
+|company_code|`int\|undefined`|事業者コード|[事業者コードの詳細](https://ekidata.jp/doc/company.php)|  
+|station_size|`int`|路線に登録された駅数|`station_list`のサイズに一致|  
+|station_list|`object[]`|[登録されている駅情報のリスト](#路線に登録された駅データの詳細)|`data.json, line/*.json`のみ|  
+|polyline_list|`object\|undefined`|[路線ポリラインのリスト](#路線ポリラインデータの詳細)|廃線または`impl=false`でundefinedの場合あり、`data.json, line/*.json`のみ|  
+|impl|`boolean\|undefined`|駅メモに実装された路線か|データセット`extra`のみ|  
 
 ## 路線コード
 ### 新幹線
@@ -91,9 +92,9 @@
 
 |名前|型|値|欠損|data.json|line/\*.json|  
 |:--|:--|:--|:--|:-:|:-:|  
-|code|Integer|駅コード|なし|〇|〇|  
-|name|String|駅名称|なし|〇|〇|  
-|numbering|JSONArray\<String\>[（注3）](#3)|駅ナンバリング情報|あり|〇|〇|  
+|code|`int`|駅コード|なし|〇|〇|  
+|name|`string`|駅名称|なし|〇|〇|  
+|numbering|`string[]`[（注3）](#3)|駅ナンバリング情報|あり|〇|〇|  
 
 <a name="3">**注3**<a/>:  駅メモ上では単一路線であるが実際は複数の路線区分を含む場合、複数の駅ナンバリングの情報を持つため配列構造である。駅ナンバリングが未設定の場合は欠損（大きさ0の配列）である。各ナンバリングの値は`${路線記号}${駅番号}`で構成される文字列。
 
