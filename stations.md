@@ -1,36 +1,38 @@
 # 駅データの仕様
 
 ## 対象データ
-配列の各要素（JSONObject）として表現される
-|file|key|備考|  
-|:--|:-:|:--|  
-|`out/station.json`|-|ルートの配列（JSONArray）の各要素|  
-|`out/data.json`|"stations"||  
-|`out/line/${路線コード}.json`|"station_list"|["numbering"属性も含む場合あり](Seo-4d696b75/station_database/wiki/lines#路線に登録された駅データの詳細)|  
-|`out/tree/${segment_name}.json`|"node_list"|"segment"が定義された要素を除く（[詳細](/Seo-4d696b75/station_database/wiki/kdtree#%E3%83%87%E3%83%BC%E3%82%BF%E4%BB%95%E6%A7%98)）|  
+
+|format|file|備考|  
+|:-:|:--|:--|  
+|JSON|`out/station.json`|ルートの配列（JSONArray）の各要素|  
+|JSON|`out/data.json`|key:"stations"|  
+|JSON|`out/line/${路線コード}.json`|key:"station_list", ["numbering"属性も含む場合あり](Seo-4d696b75/station_database/wiki/lines#路線に登録された駅データの詳細)|  
+|JSON|`out/tree/${segment_name}.json`|key:"node_list",（[詳細](/Seo-4d696b75/station_database/wiki/kdtree#%E3%83%87%E3%83%BC%E3%82%BF%E4%BB%95%E6%A7%98)）|     
+|CSV|`out/station.csv`|下記以外のフィールドあり|  
 
 
 ## データ要素の属性  
-|名前|型|値の内容|欠損の有無|備考|  
-|:-:|:-:|:--|:--|:--|  
-|code|Integer|各駅に固有な値|なし|[詳細](#駅コードの決定), [`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
-|id|String|各駅に固有な値|なし|[`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
-|name|String|駅の名称 [詳細](#駅名称)|なし|駅メモ仕様のため重複なし|  
-|original_name|String|駅の名称 [詳細](#駅名称)|あり|`name`と同一の場合は省略|  
-|name_kana|String|駅の名称のひらがな表記|なし|一部記号を含む [詳細](#名称のかな表記)|  
-|closed|Boolean|廃駅であるか|あり|falseの場合は省略|  
-|lng|Float|[駅の所在経度](#駅の緯度経度の測定)|なし||  
-|lat|Float|[駅の所在緯度](#駅の緯度経度の測定)|なし||  
-|prefecture|Integer|駅の所在都道府県|なし|[都道府県コード](/Seo-4d696b75/station_database/blob/master/src/prefecture.csv)|  
-|postal_code|String|[駅住所の郵便番号](#駅住所の決定)|なし|`[0-9]{3}-[0-9]{4}`の形式に従う|  
-|address|String|[駅の住所](#駅住所の決定)|なし||  
-|attr|String|駅の属性|あり[（注10）](#10)|`'heat','cool','eco','unknown'`のいずれか|  
-|lines|JSONArray\<Integer\>|駅の登録されている路線コードのリスト|なし|要素の個数は1以上|  
-|next|JSONArray\<Integer\>|[隣接する駅](#駅のボロノイ領域)コードのリスト|なし||  
-|voronoi|JSONObject|[駅のボロノイ分割領域](#駅のボロノイ領域)|なし||  
-|impl|Boolean|駅メモに実装された駅か|なし|データセット`extra`のみ|  
+**注意** 型`undefined`は定義なし（JSONではkey自体存在しない、CSVでは"NULL"）
+|名前|型|値の内容|備考|  
+|:-:|:-:|:--|:--|  
+|code|`int`|各駅に固有な値|[詳細](#駅コードの決定), [`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
+|id|`string`|各駅に固有な値|[`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
+|name|`string`|駅の名称 [詳細](#駅名称)|駅メモ仕様のため重複なし|  
+|original_name|`string`|駅の名称 [詳細](#駅名称)|`name`と同一の場合あり|  
+|name_kana|`string`|駅の名称のひらがな表記|一部記号を含む [詳細](#名称のかな表記)|  
+|closed|`boolean`|廃駅であるか||  
+|lng|`float`|[駅の所在経度](#駅の緯度経度の測定)||  
+|lat|`float`|[駅の所在緯度](#駅の緯度経度の測定)||  
+|prefecture|`int`|駅の所在都道府県|[都道府県コード](/Seo-4d696b75/station_database/blob/master/src/prefecture.csv)|  
+|postal_code|`string`|[駅住所の郵便番号](#駅住所の決定)|`[0-9]{3}-[0-9]{4}`の形式に従う|  
+|address|`string`|[駅の住所](#駅住所の決定)||  
+|attr|`string\|undefined`|駅の属性|[（注10）](#10)`'heat','cool','eco','unknown'`のいずれか|  
+|lines|`int[]`|駅の登録されている路線コードのリスト|要素の個数は1以上|  
+|next|`int[]`|[隣接する駅](#駅のボロノイ領域)コードのリスト||  
+|voronoi|`object`|[駅のボロノイ分割領域](#駅のボロノイ領域)||  
+|impl|`boolean\|undefined`|駅メモに実装された駅か|データセット`extra`のみ定義、`master`ではすべて`true`扱い|  
 
-<a name="10">**注10**<a/>: `impl=true`の駅では欠損なく`heat,cool,eco,unknown`のいずれかである。このうち`attr='unknown'`は`closed=true`と必要十分である。`impl=false`の場合は欠損。
+<a name="10">**注10**<a/>: `impl=true`の駅では`heat,cool,eco,unknown`のいずれかである。このうち`attr='unknown'`は`closed=true`と必要十分である。`impl=false`の場合は`undefined`。
 
 ## 駅コードの決定
 [駅データ.jpの指定](https://ekidata.jp/doc/station.php)を基に、「路線コード＋連番」で決定する。連番は1始まりで駅メモで路線に登録されているのと同じ順で決める。  
