@@ -1,7 +1,7 @@
 # Kd-tree データの仕様
 
 ## Kd-tree
-現在地の緯度経度に対し近傍の駅を高速に探索できるデータ構造。ここで言う駅の近い遠いは[緯度経度で模式的に計算したユークリッド距離](/Seo-4d696b75/station_database/wiki/stations#平面への投影方法)であり実際の距離とは異なるので注意。
+現在地の緯度経度に対し近傍の駅を高速に探索できるデータ構造。ここでのKd-treeは緯度経度を直交座標系にそのまま置き換えて矩形範囲で構築している点に注意。[緯度経度から計算したユークリッド距離](/Seo-4d696b75/station_database/wiki/stations#平面への投影方法)は実際の距離とは異なるので注意。
 
 **データ構造**  
 木構造であり各頂点（Node）から成る  
@@ -10,14 +10,14 @@
 //Node
 {
   station: この頂点が表す駅
-  depth: 頂点の深さ（根を0とする）
+  depth: 頂点の深さ（ルートを0とする）
   left: 左側の子頂点
   right: 右側の子頂点
 };
 ```
 
 **データの検索**  
-根（root）に対応する頂点から始め`node.depth`によって緯度・経度を比較しながら探索を進める。
+ルート（root）に対応する頂点から始め`node.depth`によって緯度・経度を比較しながら探索を進める。
 
 ```javascript:search.js
 /**
@@ -36,7 +36,7 @@ function search(lat, lng, node) {
 ```
 
 ## データ表現
-駅コード`root`が指す駅がこのKd-treeの根である。根も含めすべての頂点（駅）が配列`node_list`に定義される。 
+駅コード`root`が指す駅がこのKd-treeのルートである。ルートも含めすべての頂点（駅）が配列`node_list`に定義される。 
 各頂点にある`left,right`が子の頂点の`code`になる。
   
 `tree-structure`
@@ -61,7 +61,7 @@ station2        station3
 }
 ```
 
-一方で、`out/tree/*.json, out/data.json`ではデータ節約を目的にKd-treeをいくつかの部分木`segment`に分割して表現している。各`segment`には一意な識別子`name`が与えられ、根に該当する`segment`は`"name":"root"`である。下の例のように、頂点オブジェクトに`segment`が定義されている場合は、その`name`で指定される別の部分木が下に続くことを示す。  
+一方で、`out/tree/*.json, out/data.json`ではデータ節約を目的にKd-treeをいくつかの部分木`segment`に分割して表現している。各`segment`には一意な識別子`name`が与えられ、ルートに該当する`segment`は`"name":"root"`である。下の例のように、頂点オブジェクトに`segment`が定義されている場合は、その`name`で指定される別の部分木が下に続くことを示す。  
   
 
 `tree-structure`
@@ -81,7 +81,7 @@ station2    station3
   "node_list":[
     {"code":10001,"name":"station1","left":10002,"right":10003},
     {"code":10002,"name":"station2"},
-    {"code":10003,"segment":"segment_name2"}
+    {"code":10003,"name":"station3","left":10004,"right":10005,"segment":"segment_name2"}
   ]
 }
 ```
@@ -111,14 +111,14 @@ station2    station3
 
 ### 各頂点の属性  
 "node_list"配列の各要素のデータ詳細  
-**注意** "segment"が定義されている場合は"code"以外の属性は未定義
-|名前|型|値|欠損|備考|tree.json|tree/\*.json|data.json|  
-|:--|:--|:--|:-:|:--|:-:|:-:|:-:|  
-|code|整数|駅コード|なし||〇|〇|〇|  
-|name|文字列|駅名称|なし||〇|〇|×|  
-|lat|浮動小数|駅の緯度|なし||〇|〇|〇|  
-|lng|浮動小数|駅の経度|なし||〇|〇|〇|  
-|left|整数|左側の子頂点の駅コード|あり|子が存在しない場合は欠損|〇|〇|〇|  
-|right|整数|右側の子頂点の駅コード|あり|子が存在しない場合は欠損|〇|〇|〇|  
-|segment|文字列|この頂点下に続く`segment`の`name`|あり|tree.jsonは部分木に分割されていない|×|〇|〇|  
+**注意** JSON形式において`undefined`型の場合はkey自体存在しない
+|名前|型|値|備考|tree.json|tree/\*.json|data.json|  
+|:--|:--|:--|:--|:-:|:-:|:-:|  
+|code|`int`|駅コード||〇|〇|〇|  
+|name|`string`|駅名称||〇|〇|×|  
+|lat|`float`|駅の緯度||〇|〇|〇|  
+|lng|`float`|駅の経度||〇|〇|〇|  
+|left|`int\|undefined`|左側の子頂点の駅コード|子が存在しない場合はundefined|〇|〇|〇|  
+|right|`int\|undefined`|右側の子頂点の駅コード|子が存在しない場合はundefined|〇|〇|〇|  
+|segment|`string\|undefined`|この頂点下に続く`segment`の`name`|tree.jsonは部分木に分割されていない|×|〇|〇|  
 
