@@ -48,7 +48,7 @@ station2        station3
           station4
 ``` 
   
-`out/tree.json`
+`out/${dataset}/tree.json`
 ```json
 {
   "root":10001,
@@ -61,7 +61,7 @@ station2        station3
 }
 ```
 
-一方で、`out/tree/*.json, out/data.json`ではデータ節約を目的にKd-treeをいくつかの部分木`segment`に分割して表現している。各`segment`には一意な識別子`name`が与えられ、ルートに該当する`segment`は`"name":"root"`である。下の例のように、頂点オブジェクトに`segment`が定義されている場合は、その`name`で指定される別の部分木が下に続くことを示す。  
+一方で、`out/${dataset}/tree/*.json, out/${dataset}/data.json`ではデータ節約を目的にKd-treeをいくつかの部分木`segment`に分割して表現している。各`segment`には一意な識別子`name`が与えられ、ルートに該当する`segment`は`"name":"root"`である。下の例のように、頂点オブジェクトに`segment`が定義されている場合は、その`name`で指定される別の部分木が下に続くことを示す。  
   
 
 `tree-structure`
@@ -73,7 +73,7 @@ station2    station3
       station4    station5
 ``` 
   
-`out/tree/segment_name1.json`
+`out/${dataset}/tree/segment_name1.json`
 ```json
 {
   "name":"segment_name1",
@@ -86,7 +86,7 @@ station2    station3
 }
 ```
 
-`out/tree/segment_name2.json`
+`out/${dataset}/tree/segment_name2.json`
 ```json
 {
   "name":"segment_name2",
@@ -105,9 +105,9 @@ station2    station3
 各部分木がJSONObjectとして表現される  
 |file|data|  
 |:--|:--|  
-|`out/tree.json`|ルートオブジェクト|  
-|`out/data.json`|配列"tree_segments"の各要素|    
-|`out/tree/${segment_name}.json`|ルートオブジェクト|  
+|`out/${dataset}/tree.json`|ルートオブジェクト|  
+|`out/${dataset}/data.json`|配列"tree_segments"の各要素|    
+|`out/${dataset}/tree/${segment_name}.json`|ルートオブジェクト|  
 
 ### 各頂点の属性  
 "node_list"配列の各要素のデータ詳細  
