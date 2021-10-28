@@ -2,12 +2,14 @@
 
 ## 対象データ
 
+`${dataset} : main | extra`  
+
 |format|file|data|  
 |:-:|:--|:--|  
-|JSON|`out/line.json`|ルートの配列の各要素|  
-|JSON|`out/data.json`|配列"lines"の各要素|    
-|JSON|`out/${路線コード}.json`|ルートオブジェクト|  
-|CSV|`out/line.csv`||  
+|JSON|`out/${dataset}/line.json`|ルートの配列の各要素|  
+|JSON|`out/${dataset}/data.json`|配列"lines"の各要素|    
+|JSON|`out/${dataset}/line/${路線コード}.json`|ルートオブジェクト|  
+|CSV|`out/${dataset}/line.csv`||  
 
 ## データ要素の属性   
 |名前|型|値の内容|備考|  
