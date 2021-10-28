@@ -7,9 +7,9 @@
 ## データ形式のテスト
 ![](https://github.com/Seo-4d696b75/station_database/workflows/format-test/badge.svg)   
   
- 駅・路線の各フィールドが[データの形式](https://github.com/Seo-4d696b75/station_database/wiki/DataFormat)で定義された通りか形式的に確認する。  
+ 駅・路線の各フィールドが[データの形式](https://github.com/Seo-4d696b75/station_database/wiki/DataFormat)で定義された通りか形式的に確認します。  
 [ymlファイル](https://github.com/Seo-4d696b75/station_database/blob/master/.github/workflows/test_format.yml)   
-- 起動タイミング：データ更新用ブランチ`update`へのpush
+- 起動タイミング：データ更新用のリモートブランチ`feature/update`へのpush
 - 確認事項
     - 欠損の有無
     - データ型は正しいか・値の範囲や表現は正しいか
@@ -22,9 +22,9 @@
 ## データ整合性のテスト
 ![](https://github.com/Seo-4d696b75/station_database/workflows/consistency-test/badge.svg)  
   
-新駅の登場や登録路線の変更等で駅・路線の`code`が変化する場合もあるため、`code`はデータ更新前後で保存される保証がない。駅メモ上で同一の駅や路線でも`code`が変化してしまうので、別途識別子`id`を独自に定義している。更新前後における`id`整合性を確認するテスト。  
+新駅の登場や登録路線の変更等で駅・路線の`code`が変化する場合もあるため、`code`はデータ更新前後で保存される保証がありません。駅メモ上で同一の駅や路線でも`code`が変化してしまうので、別途識別子`id`を独自に定義しています。更新前後における`id`整合性を確認するテストです。  
 [ymlファイル](https://github.com/Seo-4d696b75/station_database/blob/master/.github/workflows/test_consistency.yml)  
-- 起動タイミング：`master`ブランチ<=`update`のpull-request
+- 起動タイミング：`main`ブランチ<=`feature/update`のpull-request
 - 確認事項
     - 更新前の`id`と同じ要素が更新後にも存在し、それは同じ駅・路線である
     - 更新後に新たに出現した`id`は新駅・新路線である
