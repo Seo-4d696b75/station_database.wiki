@@ -21,8 +21,8 @@
 `${dataset}: main | extra `
 
 [`out/${dataset}`](https://github.com/Seo-4d696b75/station_database/tree/main/out/main)  
-  ├─ [`line.json`](https://github.com/Seo-4d696b75/station_database/blob/main/out/main/line.json)：[路線一覧データ](#路線データの仕様)  
-  ├─ [`station.json`](https://github.com/Seo-4d696b75/station_database/blob/main/out/main/station.json)：[駅一覧データ](#駅データの仕様)  
+  ├─ [`line.json`](https://github.com/Seo-4d696b75/station_database/blob/main/out/main/line.json) [`line.csv`](https://github.com/Seo-4d696b75/station_database/blob/main/out/main/line.csv)：[路線一覧データ](#路線データの仕様)  
+  ├─ [`station.json`](https://github.com/Seo-4d696b75/station_database/blob/main/out/main/station.json)  [`station.csv`](https://github.com/Seo-4d696b75/station_database/blob/main/out/main/station.csv)：[駅一覧データ](#駅データの仕様)  
   ├─ [`tree.json`](https://github.com/Seo-4d696b75/station_database/tree/blob/out/main/tree.json) ：座標から駅を探索する[Kd-tree構造のデータ](#Kd-tree-データの仕様)  
   ├─ [`line/*.json`](https://github.com/Seo-4d696b75/station_database/tree/main/out/mian/line)：[路線詳細データ](#路線データの仕様)  
   ├─ [`tree/*.json`](https://github.com/Seo-4d696b75/station_database/tree/main/out/main/tree)：[Kd-tree構造の分割データ](#Kd-tree-データの仕様)  
