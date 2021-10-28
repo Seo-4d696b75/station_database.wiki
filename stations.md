@@ -2,13 +2,15 @@
 
 ## 対象データ
 
+`${dataset}: main | extra`  
+
 |format|file|備考|  
 |:-:|:--|:--|  
-|JSON|`out/station.json`|ルートの配列（JSONArray）の各要素|  
-|JSON|`out/data.json`|key:"stations"|  
-|JSON|`out/line/${路線コード}.json`|key:"station_list", ["numbering"属性も含む場合あり](Seo-4d696b75/station_database/wiki/lines#路線に登録された駅データの詳細)|  
-|JSON|`out/tree/${segment_name}.json`|key:"node_list",（[詳細](/Seo-4d696b75/station_database/wiki/kdtree#%E3%83%87%E3%83%BC%E3%82%BF%E4%BB%95%E6%A7%98)）|     
-|CSV|`out/station.csv`|下記以外のフィールドあり|  
+|JSON|`out/${dataset}/station.json`|ルートの配列（JSONArray）の各要素|  
+|JSON|`out/${dataset}/data.json`|key:"stations"|  
+|JSON|`out/${dataset}/line/${路線コード}.json`|key:"station_list", ["numbering"属性も含む場合あり](Seo-4d696b75/station_database/wiki/lines#路線に登録された駅データの詳細)|  
+|JSON|`out/${dataset}/tree/${segment_name}.json`|key:"node_list",（[詳細](/Seo-4d696b75/station_database/wiki/kdtree#%E3%83%87%E3%83%BC%E3%82%BF%E4%BB%95%E6%A7%98)）|     
+|CSV|`out/${dataset}/station.csv`|下記以外のフィールドあり|  
 
 
 ## データ要素の属性  
