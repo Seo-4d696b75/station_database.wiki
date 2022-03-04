@@ -96,19 +96,35 @@
 
 
 ## 駅の緯度経度の測定
-原則として駅データ.jpの値に従うが、駅メモにより座標修正されている・駅データ.jp未登録の駅・無料データに含まれない新幹線駅の場合は次の方法で測定します.    
+原則として駅データ.jpの値に従うが、駅メモにより座標修正されている・駅データ.jp未登録の駅・無料データに含まれない新幹線駅の場合は次の方法で測定します.  
+
+**アプリ内の地図機能がGoogleMapからOpenStreetMapへ移行しました**  
+[OpenStreetMap Wiki](https://wiki.openstreetmap.org/wiki/Zoom_levels)によればタイル画像による地図の表示方法はGoogleMapと同様であるため、従来通りテンプレートマッチングによる位置推定を行います.
+<img src="https://user-images.githubusercontent.com/25225028/156789431-4100dbd3-e45c-49bc-bf9f-cc3421bd5304.png" width="400">
+    
 
 * 駅メモでは駅の座標を直接確認する方法はない（多分？）
 * 地図上では確認はできる
-* GoogleMap上でzoom=18.00
+* OpenStreetMap上で`zoom_level`=16.28
   
-そこで地図上で表示した画像と緯度経度既知のGoogleMap画像をテンプレートマッチして対応する座標を推定
-  
-（例）JR東海道本線、東京～小田原16駅で計算した値の平均誤差  
+そこで地図上で表示した画像と緯度経度既知のOpenStreetMap画像をテンプレートマッチして対応する座標を推定.  
+地図のレイヤーや装飾の違いによる画素差分の影響を無視するため画像は[エッジ検出](http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_canny/py_canny.html)によりグレースケールに変換してからテンプレートマッチングを適用します.   
+
+- Result: テンプレートマッチングのスコア（各ピクセルが明るいほど高スコア）  
+- Template: アプリ内で表示した駅の位置を示す地図画像をClopしたもの  
+- Map: Webブラウザで表示した座標既知の地図画像  
+- Match: Map画像のうちTemplateとマッチした部分  
+<img src="https://user-images.githubusercontent.com/25225028/156790547-bf834337-2978-46c3-97d5-c9dbb5caef21.png" width="500">
+
+
+
+（例）JR東海道本線、東京～小田原16駅で計算した値の平均二乗誤差  
+`zoom_level`（拡大率）が低いため誤差が以前のGoogleMap使用時より大きくなっています（距離にして3-4 m）.  
 ```
-lng: 2.1249999981876044e-06
-lat: 3.437499999758842e-06
+lng: 0.000044319155
+lat: 0.00003489717037
 ```
+
 ## 駅住所の決定
 駅の住所・郵便番号は原則として駅データ.jpに従う。ただし、新幹線駅・未登録駅に関しては[Google Geocoding API](https://developers.google.com/maps/documentation/geocoding/intro)で調べます.   
 
