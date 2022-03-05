@@ -99,7 +99,7 @@
 原則として駅データ.jpの値に従うが、駅メモにより座標修正されている・駅データ.jp未登録の駅・無料データに含まれない新幹線駅の場合は次の方法で測定します.  
 
 **アプリ内の地図機能がGoogleMapからOpenStreetMapへ移行しました**  
-[OpenStreetMap Wiki](https://wiki.openstreetmap.org/wiki/Zoom_levels)によればタイル画像による地図の表示方法はGoogleMapと同様であるため、従来通りテンプレートマッチングによる位置推定を行います.
+[OpenStreetMap Wiki](https://wiki.openstreetmap.org/wiki/Zoom_levels)によればタイル画像による地図の表示方法はGoogleMapと同様であるため、従来通りテンプレートマッチングによる位置推定を行います.  
 <img src="https://user-images.githubusercontent.com/25225028/156789431-4100dbd3-e45c-49bc-bf9f-cc3421bd5304.png" width="400">
     
 
@@ -108,8 +108,16 @@
 * OpenStreetMap上で`zoom_level`=16.28
   
 そこで地図上で表示した画像と緯度経度既知のOpenStreetMap画像をテンプレートマッチして対応する座標を推定.  
-地図のレイヤーや装飾の違いによる画素差分の影響を無視するため画像は[エッジ検出](http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_canny/py_canny.html)によりグレースケールに変換してからテンプレートマッチングを適用します.   
+1. アプリ内で地図表示（`zoom_level`=18.28）
+2. Webブラウザで該当駅付近を表示した地図画像を取得（`zoom_level`=17~18程度）  
+   地図中心の緯度経度はURLのクエリから読み取れる
+3. 両画像の`zoom_level`の違いを拡大・縮小で調整
+4. [エッジ検出](http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_canny/py_canny.html)によりグレースケールに変換  
+   地図のレイヤーや装飾の違い（特に色の違い）に対して堅牢な検出を可能にするため
+5. テンプレートマッチング
+6. 駅座標を計算   
 
+以下テンプレートマッチングの一例  
 - Result: テンプレートマッチングのスコア（各ピクセルが明るいほど高スコア）  
 - Template: アプリ内で表示した駅の位置を示す地図画像をClopしたもの  
 - Map: Webブラウザで表示した座標既知の地図画像  
@@ -118,11 +126,10 @@
 
 
 
-（例）JR東海道本線、東京～小田原16駅で計算した値の平均二乗誤差  
-`zoom_level`（拡大率）が低いため誤差が以前のGoogleMap使用時より大きくなっています（距離にして3-4 m）.  
+（例）JR東海道本線、東京～小田原16駅で計算した値の平均二乗誤差 （距離にして0.5 m程度）.  
 ```
-lng: 0.000044319155
-lat: 0.00003489717037
+lng: 5.28E-06
+lat: 4.27E-06		
 ```
 
 ## 駅住所の決定
