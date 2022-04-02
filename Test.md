@@ -24,7 +24,8 @@
   
 新駅の登場や登録路線の変更等で駅・路線の`code`が変化する場合もあるため、`code`はデータ更新前後で保存される保証がありません。駅メモ上で同一の駅や路線でも`code`が変化してしまうので、別途識別子`id`を独自に定義しています。更新前後における`id`整合性を確認するテストです。  
 [ymlファイル](https://github.com/Seo-4d696b75/station_database/blob/master/.github/workflows/test_consistency.yml)  
-- 起動タイミング：`main`ブランチ<=`feature/update`のpull-request
+- 起動タイミング：`main`ブランチへのpull-request
 - 確認事項
     - 更新前の`id`と同じ要素が更新後にも存在し、それは同じ駅・路線である
+      - ただし`extra`データセットの独自追加した駅は削除を許容する（一時的）
     - 更新後に新たに出現した`id`は新駅・新路線である
