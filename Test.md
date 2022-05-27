@@ -9,7 +9,7 @@
   
  駅・路線の各フィールドが[データの形式](https://github.com/Seo-4d696b75/station_database/wiki/DataFormat)で定義された通りか形式的に確認します。  
 [ymlファイル](https://github.com/Seo-4d696b75/station_database/blob/master/.github/workflows/test_format.yml)   
-- 起動タイミング：データ更新用のリモートブランチ`feature/update`へのpush
+- 起動タイミング：このリモートリポジトリへのpush
 - 確認事項
     - 欠損の有無
     - データ型は正しいか・値の範囲や表現は正しいか
