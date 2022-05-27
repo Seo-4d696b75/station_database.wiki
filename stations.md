@@ -98,24 +98,23 @@
 ## 駅の緯度経度の測定
 原則として駅データ.jpの値に従うが、駅メモにより座標修正されている・駅データ.jp未登録の駅・無料データに含まれない新幹線駅の場合は次の方法で測定します.  
 
-**アプリ内の地図機能がGoogleMapからOpenStreetMapへ移行しました**  
-[OpenStreetMap Wiki](https://wiki.openstreetmap.org/wiki/Zoom_levels)によればタイル画像による地図の表示方法はGoogleMapと同様であるため、従来通りテンプレートマッチングによる位置推定を行います.  
+~~**アプリ内の地図機能がGoogleMapからOpenStreetMapへ移行しました**~~  
+~~[OpenStreetMap Wiki](https://wiki.openstreetmap.org/wiki/Zoom_levels)によればタイル画像による地図の表示方法はGoogleMapと同様であるため、従来通りテンプレートマッチングによる位置推定を行います.~~  
+OpenStreetMapによる測定は精度が低いため、GoogleMapへ戻しました.  
 <img src="https://user-images.githubusercontent.com/25225028/156789431-4100dbd3-e45c-49bc-bf9f-cc3421bd5304.png" width="400">
     
 
 * 駅メモでは駅の座標を直接確認する方法はない（多分？）
 * 地図上では確認はできる
-* OpenStreetMap上で`zoom_level`=16.28
+* GoogleMap上で`zoom_level`=18.00
   
-そこで地図上で表示した画像と緯度経度既知のOpenStreetMap画像をテンプレートマッチして対応する座標を推定.  
-1. アプリ内で地図表示（`zoom_level`=18.28）
+そこで地図上で表示した画像と緯度経度既知のGoogleMap画像をテンプレートマッチして対応する座標を推定.  
+1. アプリ内で地図表示（`zoom_level`=18.00）
 2. Webブラウザで該当駅付近を表示した地図画像を取得（`zoom_level`=17~18程度）  
    地図中心の緯度経度はURLのクエリから読み取れる
 3. 両画像の`zoom_level`の違いを拡大・縮小で調整
-4. [エッジ検出](http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_canny/py_canny.html)によりグレースケールに変換  
-   地図のレイヤーや装飾の違い（特に色の違い）に対して堅牢な検出を可能にするため
-5. テンプレートマッチング
-6. 駅座標を計算   
+4. テンプレートマッチング
+5. 駅座標を計算   
 
 以下テンプレートマッチングの一例  
 - Result: テンプレートマッチングのスコア（各ピクセルが明るいほど高スコア）  
