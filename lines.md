@@ -12,6 +12,7 @@
 |CSV|`out/${dataset}/line.csv`||  
 
 ## データ要素の属性   
+**すべての対象データ**  
 |名前|型|値の内容|備考|  
 |:-:|:-:|:--|:--|  
 |code|`int`|各路線の識別子|データセット内で一意 [詳細](#路線コード) [code,idの違い](/Seo-4d696b75/station_database/wiki/ids)|  
@@ -24,9 +25,13 @@
 |color|`string\|undefined`|路線カラー|RGBチャネルの順に`#[0-9A-F]{6}`|  
 |company_code|`int\|undefined`|事業者コード|[事業者コードの詳細](https://ekidata.jp/doc/company.php)|  
 |station_size|`int`|路線に登録された駅数|`station_list`のサイズに一致|  
-|station_list|`object[]`|[登録されている駅情報のリスト](#路線に登録された駅データの詳細)|`data.json, line/*.json`のみ|  
-|polyline_list|`object\|undefined`|[路線ポリラインのリスト](#路線ポリラインデータの詳細)|廃線または`impl=false`でundefinedの場合あり、`data.json, line/*.json`のみ|  
 |impl|`boolean\|undefined`|駅メモに実装された路線か|データセット`extra`のみ|  
+
+**`data.json, line/*.json`のみ**  
+|名前|型|値の内容|備考|  
+|:-:|:-:|:--|:--|  
+|station_list|`object[]`|[登録されている駅情報のリスト](#路線に登録された駅データの詳細)||  
+|polyline_list|`object\|undefined`|[路線ポリラインのリスト](#路線ポリラインデータの詳細)|一部廃線でundefinedの場合あり(`src/check/polyline_ignore.csv`で定義)|  
 
 ## 路線コード
 ### 新幹線
