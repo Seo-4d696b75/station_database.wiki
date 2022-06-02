@@ -3,20 +3,21 @@
 ## 対象データ
 
 `${dataset}: main | extra`  
+JSON形式の場合は各駅のリスト`Object[]`として表現される  
 
-|format|file|備考|  
-|:-:|:--|:--|  
-|JSON|`out/${dataset}/station.json`|ルートの配列（JSONArray）の各要素|  
-|JSON|`out/${dataset}/data.json`|key:"stations"|  
-|JSON|`out/${dataset}/line/${路線コード}.json`|key:"station_list", ["numbering"属性も含む場合あり](/Seo-4d696b75/station_database/wiki/lines#%E8%B7%AF%E7%B7%9A%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%95%E3%82%8C%E3%81%9F%E9%A7%85%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E8%A9%B3%E7%B4%B0)|  
-|JSON|`out/${dataset}/tree/${segment_name}.json`|key:"node_list",（[詳細](/Seo-4d696b75/station_database/wiki/kdtree#%E3%83%87%E3%83%BC%E3%82%BF%E4%BB%95%E6%A7%98)）|     
-|CSV|`out/${dataset}/station.csv`|下記以外のフィールドあり|  
+|format|file|data(JSON)|備考|  
+|:-:|:--|:-:|:--|  
+|JSON|`out/${dataset}/station.json`|`root: Object[]`||  
+|JSON|`out/${dataset}/data.json`|`root.stations: Object[]`||  
+|JSON|`out/${dataset}/line/${路線コード}.json`|`root.station_list: Object[]`|["numbering"属性も含む場合あり](/Seo-4d696b75/station_database/wiki/lines#%E8%B7%AF%E7%B7%9A%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%95%E3%82%8C%E3%81%9F%E9%A7%85%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E8%A9%B3%E7%B4%B0)|  
+|JSON|`out/${dataset}/tree/${segment_name}.json`|`root.node_list: Object[]`|（[詳細](/Seo-4d696b75/station_database/wiki/kdtree#%E3%83%87%E3%83%BC%E3%82%BF%E4%BB%95%E6%A7%98)）|     
+|CSV|`out/${dataset}/station.csv`|-|下記以外のフィールドあり|  
 
 
-## データ要素の属性  
+## 各駅の属性  
 **注意** 型`undefined`は値の欠損を表す（JSONではkey自体存在しない、CSVでは"NULL"）
 
-|名前|型|値の内容|備考|  
+|名前|型|値|備考|  
 |:-:|:-:|:--|:--|  
 |code|`int`|各駅に固有な値|[詳細](#駅コードの決定), [`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
 |id|`string`|各駅に固有な値|[`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
