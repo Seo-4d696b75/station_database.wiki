@@ -102,15 +102,22 @@ station2    station3
 ## データ仕様
 
 ### 対象データ
-各部分木がJSONObjectとして表現される  
-|file|data|  
-|:--|:--|  
-|`out/${dataset}/tree.json`|ルートオブジェクト|  
-|`out/${dataset}/data.json`|配列"tree_segments"の各要素|    
-|`out/${dataset}/tree/${segment_name}.json`|ルートオブジェクト|  
+各部分木（もしくは全体の木構造）が`Object`として表現される  
+|file|data|備考|  
+|:--|:--|:--|  
+|`out/${dataset}/tree.json`|`root: Object`|全駅の木構造|  
+|`out/${dataset}/data.json`|`root.tree_segments: Object[]`|部分木の配列|    
+|`out/${dataset}/tree/${segment_name}.json`|`root: Object`|部分木|  
+
+### 部分木のデータ構造
+|名前|型|値|  
+|:--|:--|:--|  
+|name|`string`|全体木構造の場合は`"root"`|  
+|root|`int`|この部分木の根の`code`|  
+|node_list|`Object[]`|頂点のリスト|  
 
 ### 各頂点の属性  
-"node_list"配列の各要素のデータ詳細  
+ 
 **注意** JSON形式において`undefined`型の場合はkey自体存在しない
 |名前|型|値|備考|tree.json|tree/\*.json|data.json|  
 |:--|:--|:--|:--|:-:|:-:|:-:|  
