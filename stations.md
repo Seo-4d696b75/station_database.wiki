@@ -6,7 +6,7 @@
 JSON形式の場合は各駅のリスト`Object[]`として表現される  
 
 |format|file|data(JSON)|備考|  
-|:-:|:--|:-:|:--|  
+|:-:|:--|:--|:--|  
 |JSON|`out/${dataset}/station.json`|`root: Object[]`||  
 |JSON|`out/${dataset}/data.json`|`root.stations: Object[]`||  
 |JSON|`out/${dataset}/line/${路線コード}.json`|`root.station_list: Object[]`|["numbering"属性も含む場合あり](/Seo-4d696b75/station_database/wiki/lines#%E8%B7%AF%E7%B7%9A%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%95%E3%82%8C%E3%81%9F%E9%A7%85%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E8%A9%B3%E7%B4%B0)|  
@@ -32,8 +32,7 @@ JSON形式の場合は各駅のリスト`Object[]`として表現される
 |address|`string`|[駅の住所](#駅住所の決定)||  
 |attr|`string\|undefined`|駅の属性|（注10）`'heat','cool','eco','unknown'`のいずれか|  
 |lines|`int[]`|駅の登録されている路線コードのリスト|要素の個数は1以上|  
-|next|`int[]`|[隣接する駅](#駅のボロノイ領域)コードのリスト||  
-|voronoi|`object`|[駅のボロノイ分割領域](#駅のボロノイ領域)||  
+|voronoi|`Object`|[駅のボロノイ分割領域](/Seo-4d696b75/station_database/wiki/station-area)|Polygonを表すGeoJSON|  
 |impl|`boolean\|undefined`|駅メモに実装された駅か|データセット`extra`のみ定義、`master`ではすべて`true`扱い|  
 
 <a name="10">**注10**<a/>: `impl=true`の駅では`heat,cool,eco,unknown`のいずれか. このうち`attr='unknown'`は`closed=true`と必要十分. `impl=false`の場合は`undefined`
@@ -142,17 +141,3 @@ lat: 4.27E-06
 
 APIの返答結果は配列`results`であるが、初めの結果`results[0]`を選択
 
-## 駅のボロノイ領域
-平面上の各点から最も"距離"が近い駅がどれかという基準で平面全体を分割する方法、もしくはその分割における境界線の集合とここでは定義します.  `voronoi`で指定されたオブジェクトは各駅のボロノイ領域のポリライン（境界線）を`GeoJSON`として表します. 原則として`Polygon`  
-`GeoJSON`[フォーマットの詳細](/Seo-4d696b75/station_database/wiki/geojson)
-
-
-### 平面への投影方法  
-ボロノイ分割の計算に際して地球表面という曲面上の各点を平面へ投影してから分割を計算しています. 緯度経度で指定された各駅の座標(lat/lng)を次の変換でxy直交座標平面に写すと    
-`x = lng, y = lat`  
-  
-**注意**  
-投影された平面上での距離と実際の地表面上での距離は大小関係が保存されません.  高緯度では東西方向の距離が実際よりも過大評価されます.  しかし、駅メモでは緯度経度でユークリッド距離を計算して近い遠いの比較をする実装らしいので合わせておきます.  
-
-### 駅の隣接定義
-ボロノイ分割を計算する過程で得られるドロネー三角分割において、駅に対応する頂点で互いに結ばれた駅を隣接すると定義します. 
