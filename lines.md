@@ -3,17 +3,18 @@
 ## 対象データ
 
 `${dataset} : main | extra`  
+JSON形式では各路線が`Object`として表現される  
 
-|format|file|data|  
+|format|file|data(JSON)|  
 |:-:|:--|:--|  
-|JSON|`out/${dataset}/line.json`|ルートの配列の各要素|  
-|JSON|`out/${dataset}/data.json`|配列"lines"の各要素|    
-|JSON|`out/${dataset}/line/${路線コード}.json`|ルートオブジェクト|  
-|CSV|`out/${dataset}/line.csv`||  
+|JSON|`out/${dataset}/line.json`|`root: Object[]`|  
+|JSON|`out/${dataset}/data.json`|`root.lines: Object[]`|    
+|JSON|`out/${dataset}/line/${路線コード}.json`|`root: Object`|  
+|CSV|`out/${dataset}/line.csv`|-|  
 
-## データ要素の属性   
+## 路線の属性   
 **すべての対象データ**  
-|名前|型|値の内容|備考|  
+|名前|型|値|備考|  
 |:-:|:-:|:--|:--|  
 |code|`int`|各路線の識別子|データセット内で一意 [詳細](#路線コード) [code,idの違い](/Seo-4d696b75/station_database/wiki/ids)|  
 |id|`string`|各路線の識別子|データセット内で一意 [code,idの違い](/Seo-4d696b75/station_database/wiki/ids)|  
@@ -28,7 +29,7 @@
 |impl|`boolean\|undefined`|駅メモに実装された路線か|データセット`extra`のみ|  
 
 **`data.json, line/*.json`のみ**  
-|名前|型|値の内容|備考|  
+|名前|型|値|備考|  
 |:-:|:-:|:--|:--|  
 |station_list|`object[]`|[登録されている駅情報のリスト](#路線に登録された駅データの詳細)||  
 |polyline_list|`object\|undefined`|[路線ポリラインのリスト](#路線ポリラインデータの詳細)|一部廃線でundefinedの場合あり(`src/check/polyline_ignore.csv`で定義)|  
