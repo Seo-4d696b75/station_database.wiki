@@ -7,6 +7,12 @@
 ## ボロノイ範囲
 原則として以下のような`"type":"Polygon"`の`geometry`をもつ`Feature`として表現する。
 なお、このポリゴン図形は内側に入れ子の形状（multiple rings）は持たないため、`coordinates`は大きさ１の配列となる。
+
+緯度・軽度の値は次のような矩形範囲の内側（境界線上含む）
+
+- 112 <= 緯度 <= 160
+- 20 <= 緯度 <= 60
+
 ```json:voronoi.json
 {
   "type": "Feature",
