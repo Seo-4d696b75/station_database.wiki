@@ -109,7 +109,15 @@ station2    station3
 |`out/${dataset}/data.json`|`root.tree_segments: Object[]`|部分木の配列|    
 |`out/${dataset}/tree/${segment_name}.json`|`root: Object`|部分木|  
 
+### 探索木（全体）のデータ構造  
+- [tree.json での型定義（詳細)](Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree.md)
+
+
 ### 部分木のデータ構造
+
+- [tree/\*.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree_segment.md)
+- [data.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%83%AA%E3%82%B9%E3%83%88-items.md)
+ 
 |名前|型|値|  
 |:--|:--|:--|  
 |name|`string`|全体木構造の場合は`"root"`|  
@@ -117,15 +125,19 @@ station2    station3
 |node_list|`Object[]`|頂点のリスト|  
 
 ### 各頂点の属性  
+
+- [tree.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)
+- [tree/\*.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree_segment-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)
+- [data.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%83%AA%E3%82%B9%E3%83%88-items-properties-node_list-items.md)
  
 **注意** JSON形式において`undefined`型の場合はkey自体存在しない
-|名前|型|値|備考|tree.json|tree/\*.json|data.json|  
-|:--|:--|:--|:--|:-:|:-:|:-:|  
-|code|`int`|駅コード||〇|〇|〇|  
-|name|`string`|駅名称||〇|〇|×|  
-|lat|`float`|駅の緯度||〇|〇|〇|  
-|lng|`float`|駅の経度||〇|〇|〇|  
-|left|`int\|undefined`|左側の子頂点の駅コード|子が存在しない場合はundefined|〇|〇|〇|  
-|right|`int\|undefined`|右側の子頂点の駅コード|子が存在しない場合はundefined|〇|〇|〇|  
-|segment|`string\|undefined`|この頂点下に続く`segment`の`name`|tree.jsonは部分木に分割されていない|×|〇|〇|  
+|名前|型|値|備考|  
+|:--|:--|:--|:--|  
+|code|`int`|駅コード|  
+|name|`string`|駅名称|  
+|lat|`float`|駅の緯度|  
+|lng|`float`|駅の経度|  
+|left|`int\|undefined`|左側の子頂点の駅コード|子が存在しない場合はundefined|  
+|right|`int\|undefined`|右側の子頂点の駅コード|子が存在しない場合はundefined|  
+|segment|`string\|undefined`|この頂点下に続く`segment`の`name`|tree.jsonは部分木に分割されていない|  
 
