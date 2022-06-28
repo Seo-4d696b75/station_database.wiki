@@ -7,13 +7,13 @@
 `${dataset}: "main" | "extra"`  
 JSON形式の場合は各駅のリスト`Object[]`として表現される  
 
-|format|file|JSON Schema|備考|  
+|format|file|data|JSON Schema|  
 |:-:|:--|:--|:--|  
-|JSON|`out/${dataset}/station.json`|[station.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/station.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/station-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88.md)]||  
-|JSON|`out/${dataset}/data.json`|[data.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/data.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-items.md)]||  
-|JSON|`out/${dataset}/line/${路線コード}.json`|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/line_detail-properties-%E7%99%BB%E9%8C%B2%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E8%B7%AF%E7%B7%9A%E7%99%BB%E9%8C%B2.md)]|["numbering"属性も含む場合あり](/Seo-4d696b75/station_database/wiki/lines#%E8%B7%AF%E7%B7%9A%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%95%E3%82%8C%E3%81%9F%E9%A7%85%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E8%A9%B3%E7%B4%B0)|  
-|JSON|`out/${dataset}/tree/${segment_name}.json`|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree_segment-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)]|（[詳細](/Seo-4d696b75/station_database/wiki/kdtree#%E3%83%87%E3%83%BC%E3%82%BF%E4%BB%95%E6%A7%98)）|     
-|CSV|`out/${dataset}/station.csv`|-|下記以外のフィールドあり|  
+|JSON|`out/${dataset}/station.json`|`root: Object[]`|[station.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/station.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/station-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88.md)]|  
+|JSON|`out/${dataset}/data.json`|`root.stations: Object[]`|[data.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/data.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-items.md)]|  
+|JSON|`out/${dataset}/line/${路線コード}.json`|`root.station_list: Object[]`|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/line_detail-properties-%E7%99%BB%E9%8C%B2%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E8%B7%AF%E7%B7%9A%E7%99%BB%E9%8C%B2.md)]|  
+|JSON|`out/${dataset}/tree/${segment_name}.json`|`root.node_list: Object[]`|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree_segment-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)]|  
+|CSV|`out/${dataset}/station.csv`|-|-|  
 
 
 ## 各駅の属性  
