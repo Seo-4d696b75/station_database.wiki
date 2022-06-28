@@ -1,16 +1,18 @@
 # 路線データの仕様
 
+**ここでは概略的な説明を行います。データの厳密な型定義は JSON Schema を参照してください。**
+
 ## 対象データ
 
 `${dataset} : main | extra`  
 JSON形式では各路線が`Object`として表現される  
 
-|format|file|data(JSON)|  
-|:-:|:--|:--|  
-|JSON|`out/${dataset}/line.json`|`root: Object[]`|  
-|JSON|`out/${dataset}/data.json`|`root.lines: Object[]`|    
-|JSON|`out/${dataset}/line/${路線コード}.json`|`root: Object`|  
-|CSV|`out/${dataset}/line.csv`|-|  
+|format|file|data(JSON)|JSON Schema|  
+|:-:|:--|:--|:--|  
+|JSON|`out/${dataset}/line.json`|`root: Object[]`|[line.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/line.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/line.md)]|  
+|JSON|`out/${dataset}/data.json`|`root.lines: Object[]`|[data.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/data.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-路線リスト.md)]|    
+|JSON|`out/${dataset}/line/${路線コード}.json`|`root: Object`|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/line_detail.md)]|  
+|CSV|`out/${dataset}/line.csv`|-|-|  
 
 ## 路線の属性   
 **すべての対象データ**  
@@ -20,8 +22,8 @@ JSON形式では各路線が`Object`として表現される
 |id|`string`|各路線の識別子|データセット内で一意 [code,idの違い](/Seo-4d696b75/station_database/wiki/ids)|  
 |name|`string`|路線の名称|駅メモ仕様のため重複なし|  
 |name_kana|`string`|路線名称のひらがな表記|括弧など記号も含む [詳細](/Seo-4d696b75/station_database/wiki/stations#名称のかな表記)|  
-|name_formal|`string\|undefined`|路線の正式名|nameど一致の場合は省略|  
-|closed|`boolean\|undefined`|廃線であるか|falseの場合は省略|  
+|name_formal|`string\|undefined`|路線の正式名|nameと一致の場合は省略|  
+|closed|`boolean`|廃線であるか|falseの場合は省略|  
 |symbol|`string\|undefined`|路線記号||  
 |color|`string\|undefined`|路線カラー|RGBチャネルの順に`#[0-9A-F]{6}`|  
 |company_code|`int\|undefined`|事業者コード|[事業者コードの詳細](https://ekidata.jp/doc/company.php)|  
@@ -97,6 +99,9 @@ JSON形式では各路線が`Object`として表現される
 
 ## 路線に登録された駅データの詳細
 `station_list`の各要素は駅メモの登録と同じ順に並んだ駅を表すオブジェクトであり、その属性は次の通りです.  
+
+- [data.json での型定義（docs）](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-%E8%B7%AF%E7%B7%9A%E3%83%AA%E3%82%B9%E3%83%88-items-properties-station_list-items.md)
+- [line/\*.json での型定義（docs）](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/line_detail-properties-%E7%99%BB%E9%8C%B2%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E8%B7%AF%E7%B7%9A%E7%99%BB%E9%8C%B2.md#numbering)
 
 |名前|型|値|欠損|data.json|line/\*.json|  
 |:--|:--|:--|:--|:-:|:-:|  
