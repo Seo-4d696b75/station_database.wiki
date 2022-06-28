@@ -20,7 +20,7 @@
 
 **各データの厳密な型定義はJSON Schemaを参照してください**
 
-`${dataset}: main | extra `
+`${dataset}: "main" | "extra" `
 
 |file|data|JSON Schema|    
 |:--|:--|:--|  
