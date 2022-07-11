@@ -9,9 +9,9 @@ JSON形式では各路線が`Object`として表現される
 
 |format|file|data(JSON)|JSON Schema|  
 |:-:|:--|:--|:--|  
-|JSON|`out/${dataset}/line.json`|`root: Object[]`|[line.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/line.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/line-路線オブジェクト.md)]|  
-|JSON|`out/${dataset}/data.json`|`root.lines: Object[]`|[data.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/data.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-路線リスト-items.md)]|    
-|JSON|`out/${dataset}/line/${路線コード}.json`|`root: Object`|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/line_detail.md)]|  
+|JSON|`out/${dataset}/line.json`|`root: Object[]`|[line.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/line.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/line-路線オブジェクト.md)]|  
+|JSON|`out/${dataset}/data.json`|`root.lines: Object[]`|[data.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/data.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/data-properties-路線リスト-items.md)]|    
+|JSON|`out/${dataset}/line/${路線コード}.json`|`root: Object`|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/line_detail.md)]|  
 |CSV|`out/${dataset}/line.csv`|-|-|  
 
 ## 路線の属性   
