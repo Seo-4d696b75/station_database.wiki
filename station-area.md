@@ -27,8 +27,8 @@
 
 ### 各駅の属性  
 
-- [delaunay.json での型定義（詳細）](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/delaunay-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E9%9A%A3%E6%8E%A5%E7%82%B9.md)
-- [data.json での型定義（詳細）](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-items.md)
+- [delaunay.json での型定義（詳細）](/Seo-4d696b75/station_database/blob/main/docs/delaunay-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E9%9A%A3%E6%8E%A5%E7%82%B9.md)
+- [data.json での型定義（詳細）](/Seo-4d696b75/station_database/blob/main/docs/data-properties-%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-items.md)
 
 **注意** 型`undefined`は値の欠損を表す（JSONではkey自体存在しない、CSVでは"NULL"）
 
