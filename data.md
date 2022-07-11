@@ -34,22 +34,3 @@
 |`out/${dataset}/line/*.json`|[路線詳細データ](/Seo-4d696b75/station_database/wiki/lines)|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/line_detail.md)]|  
 |`out/${dataset}/tree/*.json`|[Kd-tree構造の分割データ](/Seo-4d696b75/station_database/wiki/kdtree)|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree_segment.md)]|  
 |`out/${dataset}/data.json`|[すべてのデータを統合したもの](#data.json-の仕様)|[data.schema.json](/Seo-4d696b75/station_database/blob/feature/json-schema/out/schema/data.schema.json) [[docs](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data.md)]|  
-
-
-## data.json の仕様
-全データを1ファイルにまとめたもの
-
-`data.json`
-```
-{
-  "stations":[
-    駅データのリスト
-  ],
-  "lines":[
-    路線データのリスト
-  ],
-  "tree_segments":[
-    Kd-treeの部分木のリスト
-  ]
-}
-```
