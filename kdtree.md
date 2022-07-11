@@ -110,13 +110,13 @@ station2    station3
 |`out/${dataset}/tree/${segment_name}.json`|`root: Object`|部分木|  
 
 ### 探索木（全体）のデータ構造  
-- [tree.json での型定義（詳細)](Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree.md)
+- [tree.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/tree.md)
 
 
 ### 部分木のデータ構造
 
-- [tree/\*.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree_segment.md)
-- [data.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%83%AA%E3%82%B9%E3%83%88-items.md)
+- [tree/\*.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md)
+- [data.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/data-properties-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%83%AA%E3%82%B9%E3%83%88-items.md)
  
 |名前|型|値|  
 |:--|:--|:--|  
@@ -126,9 +126,9 @@ station2    station3
 
 ### 各頂点の属性  
 
-- [tree.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)
-- [tree/\*.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/tree_segment-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)
-- [data.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/feature/json-schema/docs/data-properties-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%83%AA%E3%82%B9%E3%83%88-items-properties-node_list-items.md)
+- [tree.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/tree-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)
+- [tree/\*.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/tree_segment-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)
+- [data.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/data-properties-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%83%AA%E3%82%B9%E3%83%88-items-properties-node_list-items.md)
  
 **注意** JSON形式において`undefined`型の場合はkey自体存在しない
 |名前|型|値|備考|  
