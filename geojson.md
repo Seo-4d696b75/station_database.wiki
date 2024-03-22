@@ -1,10 +1,11 @@
 # 図形データの表現方法
 
-各駅のボロノイ分割範囲や路線のポリラインなどの図形は`GeoJSON`で表現する。  
-[GeoJSON - The GeoJSON Specification](https://geojson.org/)  
-[GeoJSON - Docs](https://geojson.org/geojson-spec.html)
+各駅のボロノイ分割範囲や路線のポリラインなどの図形は`GeoJSON`で表現します。  
 
-## ボロノイ範囲
+- [GeoJSON - The GeoJSON Specification](https://geojson.org/)  
+- [GeoJSON - Docs](https://geojson.org/geojson-spec.html)
+
+## 各駅のボロノイ範囲
 原則として以下のような`"type":"Polygon"`の`geometry`をもつ`Feature`として表現する。
 なお、このポリゴン図形は内側に入れ子の形状（multiple rings）は持たないため、`coordinates`は大きさ１の配列となる。
 
@@ -55,12 +56,15 @@
 }
 ```
 
-**注意**  
-一部の駅でボロノイ分割範囲が閉じていない（全体の分割範囲の端に位置する）場合、`LineString`で表現する。
+> [!WARNING]
+>
+> 一部の駅ではボロノイ分割範囲が閉じていない（全体の分割範囲の端に位置する）ため、`LineString`で表現されます
 
 ## 路線ポリライン
-ポリラインはグラフ構造であるため、各辺を`LineString`として表現する。ルートオブジェクトは`FeatureCollection`とし`"features"`は各辺を表す`"feature"`のリストである。
-```json:polyline.json
+
+実際の配線や線路1本1本を再現したものではなく、線路が敷かれている様子を大まかに表現したものです. ただし、上下線で経路が大幅に異なる・支線を有するなどの場合は別々のポリラインとして表現するため、路線全体では1本ではなく複数のポリラインから成るグラフ構造を持ちます. `GeoJSON`ではグラフの各辺を`LineString`として表現し、その集合として全体の路線は`FeatureCollection`となります.
+
+```json:polyline/*.json
 {
   "type":"FeatureCollection",
   "features":[
@@ -94,4 +98,12 @@
 |Feature|start|辺の始点タグ|    
 ||end|辺の終点タグ|  
 
-`LineString`の各辺の端点にはタグが設定され、同じタグの端点で他の辺に接続している。
+> [!NOTE]
+>
+> `LineString`の各辺の端点にはタグが設定され、同じタグの端点で他の辺に接続しています（グラフの頂点に相当）
+
+> [!TIP]
+> 
+> GitHubのWebページ上でGeoJSONをプレビューできます  
+> （例） JR函館本線(函館～長万部) `/out/main/polyline/11101.json`  
+> ![image](https://github.com/Seo-4d696b75/station_database/assets/25225028/ddac50e8-8d5f-4330-a97b-790a7e956e07)
