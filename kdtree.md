@@ -183,30 +183,21 @@ station2    station3 ◀━━ "segment1"部分木のroot頂点
 
 ### 対象データ
 
-|file|備考|  
-|:--|:--|  
-|`out/${dataset}/tree.json`|全駅の木構造|  
-|`out/${dataset}/tree/${segment_name}.json`|部分木（root.jsonを必ず含む）|  
+|file|備考|JSON Schema|    
+|:--|:--|:---|  
+|`out/${dataset}/tree.json`|全駅の木構造|[tree.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/tree.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/tree.md)]|  
+|`out/${dataset}/tree/${segment_name}.json`|部分木（root.jsonを必ず含む）|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md)]|  
 
 ### 探索木の属性
-  
-- [tree.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/tree.md)
-- [tree/\*.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md)
-
  
 |名前|型|値|  
-|:--|:--|:--|  
+|:--|:--|:--|    
 |name|`string`|`tree/*.json`の部分木のみ定義|  
 |root|`int`|ルート頂点の駅コード|  
 |node_list|`Object[]`|頂点のリスト|  
 
 ### 各頂点の属性  
-
-- [tree.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/tree-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)
-- [tree/\*.json での型定義（詳細)](/Seo-4d696b75/station_database/blob/main/docs/tree_segment-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)
-
  
-**注意** JSON形式において`undefined`型の場合はkey自体存在しない
 |名前|型|値|備考|  
 |:--|:--|:--|:--|  
 |code|`int`|駅コード|  
