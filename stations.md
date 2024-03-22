@@ -1,19 +1,19 @@
 # 駅データの仕様
 
-**ここでは概略的な説明を行います。データの厳密な型定義は JSON Schema を参照してください。**
+> [!NOTE]
+> ここでは概略的な説明を行います。データの厳密な型定義は JSON Schema を参照してください
 
 ## 対象データ
 
 `${dataset}: "main" | "extra"`  
-JSON形式の場合は各駅のリスト`Object[]`として表現される  
+JSON形式の場合は各駅のリスト`Object[]`として表現されます 
 
 |format|file|data|JSON Schema|  
 |:-:|:--|:--|:--|  
-|JSON|`out/${dataset}/station.json`|`root: Object[]`|[station.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/station.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/station-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88.md)]|  
-|JSON|`out/${dataset}/data.json`|`root.stations: Object[]`|[data.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/data.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/data-properties-%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-items.md)]|  
-|JSON|`out/${dataset}/line/${路線コード}.json`|`root.station_list: Object[]`|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/line_detail-properties-%E7%99%BB%E9%8C%B2%E9%A7%85%E3%83%AA%E3%82%B9%E3%83%88-%E9%A7%85%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E8%B7%AF%E7%B7%9A%E7%99%BB%E9%8C%B2.md)]|  
-|JSON|`out/${dataset}/tree/${segment_name}.json`|`root.node_list: Object[]`|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/tree_segment-properties-%E9%A0%82%E7%82%B9%E3%83%AA%E3%82%B9%E3%83%88-%E6%8E%A2%E7%B4%A2%E9%83%A8%E5%88%86%E6%9C%A8%E3%81%AE%E9%A0%82%E7%82%B9.md)]|  
-|CSV|`out/${dataset}/station.csv`|-|-|  
+|JSON|`out/${dataset}/station.json`|駅のリスト|[station.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/station.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/station.md)]|  
+|JSON|`out/${dataset}/line/${路線コード}.json`|`.station_list`が駅リストです|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/line_detail.md)]|  
+|JSON|`out/${dataset}/tree/${segment_name}.json`|`.node_list`が駅リストです|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md)]|  
+|CSV|`out/${dataset}/station.csv`| JSONと同様の駅リスト |-|  
 
 
 
@@ -33,18 +33,32 @@ JSON形式の場合は各駅のリスト`Object[]`として表現される
 |prefecture|`int`|駅の所在都道府県|[都道府県コード](/Seo-4d696b75/station_database/blob/master/src/prefecture.csv)|  
 |postal_code|`string`|[駅住所の郵便番号](#駅住所の決定)|`[0-9]{3}-[0-9]{4}`の形式に従う|  
 |address|`string`|[駅の住所](#駅住所の決定)||  
-|attr|`string\|undefined`|駅の属性|（注10）`'heat','cool','eco','unknown'`のいずれか|  
+|attr|`string\|undefined`|駅の属性|`'heat','cool','eco','unknown'`のいずれか|  
 |lines|`int[]`|駅の登録されている路線コードのリスト|要素の個数は1以上|  
 |voronoi|`Object`|[駅のボロノイ分割領域](/Seo-4d696b75/station_database/wiki/station-area)|Polygonを表すGeoJSON|  
-|impl|`boolean\|undefined`|駅メモに実装された駅か|データセット`extra`のみ定義、`master`ではすべて`true`扱い|  
+|extra|`boolean\|undefined`|駅メモ実装:false, 追加実装:true|データセット`extra`のみ定義|  
 
-<a name="10">**注10**<a/>: `impl=true`の駅では`heat,cool,eco,unknown`のいずれか. このうち`attr='unknown'`は`closed=true`と必要十分. `impl=false`の場合は`undefined`
+> [!NOTE]
+> `extra=false`の駅では`heat,cool,eco,unknown`のいずれか. このうち`attr='unknown'`は`closed=true`と必要十分です  
+> `extra=true`の場合は`undefined`です
 
 ## 駅コードの決定
-[駅データ.jpの指定](https://ekidata.jp/doc/station.php)を基に、「路線コード＋連番」で決定する。連番は1始まりで駅メモで路線に登録されているのと同じ順で決める。  
 
-### "同一駅"の定義
-[駅データ.jpの定義](https://ekidata.jp/doc/station_g.php)は駅メモのそれとは異なるます.   
+[駅データ.jpの指定](https://ekidata.jp/doc/station.php)を基に「路線コード＋連番」で決定します. 連番は1始まりで駅メモで路線に登録されているのと同じ順です.
+
+> [!IMPORTANT]
+> **原則として異なる駅名の場合は異なる駅として扱います**
+>
+> （例）：京王永山・小田急永山、永田町・赤坂見附など
+>
+> - ただし、表記ゆれによる無視できる差異、共同使用駅の場合は同一駅名として扱う（[該当駅一覧は次章参照](#駅名称)）
+> - ただし、「同一駅名でも極端に距離が離れている乗り換え不能の場合は異なる駅扱い(早稲田前など)」は駅データ.jpと同じ
+
+> [!WARNING]
+>
+> [駅データ.jpの同一駅の定義](https://ekidata.jp/doc/station_g.php)は駅メモと異なります
+>
+> --------  
 > 駅グループコードは以下のルールで同一の値を持ちます。  
 > (1)同一改札内の駅  
 > (2)改札が異なっていても乗換可能な駅(※注意)  
@@ -55,17 +69,14 @@ JSON形式の場合は各駅のリスト`Object[]`として表現される
 > (1)JR大阪駅、JR東西線 北新地、阪急 梅田、大阪市営地下鉄 梅田、西梅田各駅は最も遠い駅同士では400m以上離れていますが、各駅間で200m以内の乗換可能な駅を含んでいるため 同一グループコードとします。その他にも200m以上離れていても同一グループコードにしている駅があります。  
 > (2)広島市電、長崎市電ほか、各駅間の距離が短い場合は200m以内でも同一グループにしていない駅があります。
   
-ここでの定義は次の項目が追加.    
-**原則として異なる駅名の場合は異なる駅として扱う**(京王永山・小田急永山、永田町・赤坂見附など)  
-- ただし、表記ゆれによる無視できる差異、共同使用駅の場合は同一駅名として扱う（[該当駅一覧は次章参照](#駅名称)）
-- ただし、「同一駅名でも極端に距離が離れている乗り換え不能の場合は異なる駅扱い(早稲田前など)」は駅データ.jpと同じ
+
 
 ## 駅名称
 `name`は駅名称を表し駅メモでは駅名の重複を許しません.  そのため同名の駅（表記が同じであれば読み方が異なっても対象）には`${駅名}(${都道府県・運営者名})`と適宜接尾語を付与して`name`の一意性を担保しています.  一方で`original_name`はこのような重複防止の語尾を含まない値であり、原則として各鉄道会社が提示している駅名のまま.  
 
-**例外**  
-
-複数会社が乗り入れる駅で駅名の表記ゆれや共同使用の状況を考慮して同一駅として扱う場合
+> [!IMPORTANT]
+>
+> 複数会社が乗り入れる駅で駅名の表記ゆれや共同使用の状況を考慮して同一駅として扱う場合は例外です
 
 - 鷹ノ巣(鷹巣)
     - 秋田内陸線：鷹巣
@@ -90,7 +101,8 @@ JSON形式の場合は各駅のリスト`Object[]`として表現される
     - あすなろう鉄道：あすなろう四日市  
       **なぜかこの駅だけ全角括弧**  
 
-**注意**：上記以外にも末尾に括弧がつく駅名が存在します（鉄道会社がそう名乗っている）.
+> [!WARNING]
+> 上記以外にも末尾に括弧がつく駅名が存在します（鉄道会社がそう名乗っている）
 
 ## 名称のかな表記
 原則として全角ひらがな文字列. ただし、長音「ー」や括弧などの記号も含むため、Unicode プロパティを用いて、  
