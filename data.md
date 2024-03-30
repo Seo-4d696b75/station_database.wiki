@@ -44,3 +44,24 @@
 |`out/${dataset}/line/*.json`|[路線詳細データ](/Seo-4d696b75/station_database/wiki/lines)|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/line_detail.md)]|⭕| |  
 |`out/${dataset}/polyline/*.json`|[路線のポリライン](/Seo-4d696b75/station_database/wiki/geojson)|[polyline.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/polyline.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/polyline.md)]|⭕||  
 |`out/${dataset}/tree/*.json`|[Kd-tree構造の分割データ](/Seo-4d696b75/station_database/wiki/kdtree)|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md)]|||  
+
+## バージョンファイル
+
+データセットのバージョンを定義したファイルです
+
+- mainデータセット： `latest_info.json`
+- extraデータセット： `latest_info.extra.json`
+
+| key | 型 | 説明 |  
+|:---:|:--:|:---|    
+|version| number | データセットのバージョン. <br>データセットが最後に更新された日付に対して`yyyyMMdd`のフォーマットで、[Releaseのバージョンに対応しています](https://github.com/Seo-4d696b75/station_database/releases) |  
+|size| number | `out/*/json.zip`のデータサイズ（byte単位）. 大体のデータセット全体の大きさを表します. |  
+
+
+サンプル
+```json
+{
+  "version": 20240329,
+  "size": 5658671
+}
+```
