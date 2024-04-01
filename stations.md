@@ -21,29 +21,29 @@ JSON形式の場合は各駅のリスト`Object[]`として表現されます
 
 |名前|型|値|備考|  
 |:-:|:-:|:--|:--|  
-|code|`int`|各駅に固有な値|[詳細](#駅コードの決定), [`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
-|id|`string`|各駅に固有な値|[`code,id`の違い](/Seo-4d696b75/station_database/wiki/ids)|  
-|name|`string`|駅の名称 [詳細](#駅名称)|駅メモ仕様のため重複なし|  
-|original_name|`string`|駅の名称 [詳細](#駅名称)|`name`と同一の場合あり|  
+|code|`int`|路線コード+インデックスで表される識別子（[詳細](#駅コード)）|[code,idの違いに注意してください](/Seo-4d696b75/station_database/wiki/ids)|  
+|id|`string`|駅の同一性を表す識別子|[code,idの違いに注意してください](/Seo-4d696b75/station_database/wiki/ids)|  
+|name|`string`|駅メモにおける駅名称 （[詳細](#駅名称)）|駅メモ仕様のため重複なし|  
+|original_name|`string`|本来の駅名称 （[詳細](#駅名称)）|`name`と同一の場合あり|  
 |name_kana|`string`|駅の名称のひらがな表記|一部記号を含む [詳細](#名称のかな表記)|  
 |closed|`boolean`|廃駅であるか||  
-|lng|`float`|[駅の所在経度](#駅の緯度経度の測定)||  
-|lat|`float`|[駅の所在緯度](#駅の緯度経度の測定)||  
+|lng|`float`|[駅の所在経度](#駅の緯度経度の測定)| １０進小数点以下６桁 |  
+|lat|`float`|[駅の所在緯度](#駅の緯度経度の測定)| １０進小数点以下６桁 |  
 |prefecture|`int`|駅の所在都道府県|[都道府県コード](/Seo-4d696b75/station_database/blob/master/src/prefecture.csv)|  
 |postal_code|`string`|[駅住所の郵便番号](#駅住所の決定)|`[0-9]{3}-[0-9]{4}`の形式に従う|  
 |address|`string`|[駅の住所](#駅住所の決定)||  
 |attr|`string\|undefined`|駅の属性|`'heat','cool','eco','unknown'`のいずれか|  
 |lines|`int[]`|駅の登録されている路線コードのリスト|要素の個数は1以上|  
-|voronoi|`Object`|[駅のボロノイ分割領域](/Seo-4d696b75/station_database/wiki/station-area)|Polygonを表すGeoJSON|  
+|voronoi|`Object`|[駅のボロノイ分割領域](/Seo-4d696b75/station_database/wiki/station-area)|原則としてPolygonを表すGeoJSON|  
 |extra|`boolean\|undefined`|駅メモ実装:false, 追加実装:true|データセット`extra`のみ定義|  
 
 > [!NOTE]
 > `extra=false`の駅では`attr`属性は`heat,cool,eco,unknown`のいずれかです. このうち`attr='unknown'`は`closed=true`と必要十分です  
 > `extra=true`の場合は`undefined`です
 
-## 駅コードの決定
+## 駅コード
 
-[駅データ.jpの指定](https://ekidata.jp/doc/station.php)を基に「路線コード＋連番」で決定します. 連番は1始まりで駅メモで路線に登録されているのと同じ順です.
+[駅データ.jpの指定](https://ekidata.jp/doc/station.php)を基に「路線コード＋連番」で決定します. 連番は1始まりとし、原則として駅メモで路線に登録されているのと同じ順です.
 
 > [!WARNING]
 > **原則として異なる駅名の場合は異なる駅として扱います**
