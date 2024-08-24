@@ -9,3 +9,4 @@
 ### [extra データセット](/Seo-4d696b75/station_database/wiki/extra)  
 - [追加路線の一覧](/Seo-4d696b75/station_database/wiki/extra-lines)
 ### [テスト](/Seo-4d696b75/station_database/wiki/Test)  
+- [駅メモ公式との差分確認](/Seo-4d696b75/station_database/wiki/test_ekimemo)  
