@@ -11,8 +11,8 @@ JSON形式では各路線が`Object`として表現されます
 
 |format|file|data|JSON Schema|  
 |:-:|:--|:--|:--|  
-|JSON|`out/${dataset}/line.json`|路線一覧（リスト）|[line.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/line.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/line.md)]|  
-|JSON|`out/${dataset}/line/${路線コード}.json`|各路線の詳細|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/line_detail.md)]|  
+|JSON|`out/${dataset}/line.json`|路線一覧（リスト）| `out/${dataset}/schema/line.schema.json` ([docs](/Seo-4d696b75/station_database/blob/main/docs/line.md))|  
+|JSON|`out/${dataset}/line/${路線コード}.json`|各路線の詳細| `out/${dataset}/schema/line_detail.schema.json` ([docs](/Seo-4d696b75/station_database/blob/main/docs/line_detail.md))|  
 |CSV|`out/${dataset}/line.csv`|路線一覧|-|  
 
 ## 路線の属性   
