@@ -22,7 +22,7 @@
 
 |file|data|JSON Schema|   
 |:--|:-:|:--|    
-|`out/${dataset}/delaunay.json`|隣接情報を含む駅のリスト|[delaunay.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/delaunay.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/delaunay.md)]|    
+|`out/${dataset}/delaunay.json`|隣接情報を含む駅のリスト| `out/${dataset}/schema/delaunay.schema.json` ([docs](/Seo-4d696b75/station_database/blob/main/docs/delaunay.md))|    
 
 ### 各駅の属性  
 
