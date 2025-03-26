@@ -5,7 +5,7 @@ Kd-tree は現在地の緯度・経度に対し近傍の駅を高速に探索で
 > [!WARNING]
 >
 > 駅メモにおける距離は緯度・経度から擬似的なユークリッド距離で計算していますが、実際の距離とは異なります.  
-> [詳細と注意事項はこちらを参照してください.]((/Seo-4d696b75/station_database/wiki/station-area))
+> [詳細と注意事項はこちらを参照してください.](/Seo-4d696b75/station_database/wiki/station-area)
  
 ## データ構造
 
