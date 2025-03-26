@@ -10,9 +10,9 @@ JSON形式の場合は各駅のリスト`Object[]`として表現されます
 
 |format|file|data|JSON Schema|  
 |:-:|:--|:--|:--|  
-|JSON|`out/${dataset}/station.json`|駅のリスト|[station.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/station.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/station.md)]|  
-|JSON|`out/${dataset}/line/${路線コード}.json`|`.station_list`が駅リストです|[line_detail.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/line_detail.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/line_detail.md)]|  
-|JSON|`out/${dataset}/tree/${segment_name}.json`|`.node_list`が駅リストです|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md)]|  
+|JSON|`out/${dataset}/station.json`|駅のリスト| `out/${dataset}/schema/station.schema.json` ([docs](/Seo-4d696b75/station_database/blob/main/docs/station.md))|  
+|JSON|`out/${dataset}/line/${路線コード}.json`|`.station_list`が駅リストです|`out/${dataset}/schema/line_detail.schema.json` ([docs](/Seo-4d696b75/station_database/blob/main/docs/line_detail.md))|  
+|JSON|`out/${dataset}/tree/${segment_name}.json`|`.node_list`が駅リストです| `out/${dataset}/schema/tree_segment.schema.json` ([docs](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md))|  
 |CSV|`out/${dataset}/station.csv`| JSONと同様の駅リスト |-|  
 
 
