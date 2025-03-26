@@ -43,7 +43,7 @@ interface Node {
 
 ## Kd-treeによる最近傍探索
 
-ルート頂点（root）から探索を始め深さ`depth`によって緯度・経度を比較しながら探索を進めます。二分探索法の一種であり、平衡木なら駅の総数Nに対して時間計算量 O(N) で探索できることが知られています。（10000程度の駅数なら距離の計算・比較が13~20回程度で済みます）
+ルート頂点（root）から探索を始め深さ`depth`によって緯度・経度を比較しながら探索を進めます。二分探索法の一種であり、平衡木なら駅の総数Nに対して時間計算量 O(log N) で探索できることが知られています。（10000程度の駅数なら距離の計算・比較が13~20回程度で済みます）
 
 以下は再帰呼び出しによる実装例
 
@@ -185,8 +185,8 @@ station2    station3 ◀━━ "segment1"部分木のroot頂点
 
 |file|備考|JSON Schema|    
 |:--|:--|:---|  
-|`out/${dataset}/tree.json`|全駅の木構造|[tree.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/tree.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/tree.md)]|  
-|`out/${dataset}/tree/${segment_name}.json`|部分木（root.jsonを必ず含む）|[tree_segment.schema.json](/Seo-4d696b75/station_database/blob/main/out/schema/tree_segment.schema.json) [[docs](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md)]|  
+|`out/${dataset}/tree.json`|全駅の木構造|`out/${dataset}/schema/tree.schema.json` ([docs](/Seo-4d696b75/station_database/blob/main/docs/tree.md))|  
+|`out/${dataset}/tree/${segment_name}.json`|部分木（root.jsonを必ず含む）|`out/${dataset}/schema/tree_segment.schema.json` ([docs](/Seo-4d696b75/station_database/blob/main/docs/tree_segment.md))|  
 
 ### 探索木の属性
  
