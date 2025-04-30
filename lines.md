@@ -20,7 +20,7 @@ JSON形式では各路線が`Object`として表現されます
 |名前|型|値|備考|  
 |:-:|:-:|:--|:--|  
 |code|`int`|各路線の識別子（[詳細](#路線コード)）|[code,idの違いに注意してください](/Seo-4d696b75/station_database/wiki/ids)|  
-|id|`string`|各路線の識別子|[code,idの違いに注意してください](/Seo-4d696b75/station_database/wiki/ids)|  
+|id|`int`|駅メモ公式で定義された各路線の識別子|１始まりの連番、ただし独自追加の廃線は2000始まりの連番で独自に採番|  
 |name|`string`|駅メモでの路線名称|駅メモ仕様のため重複なし|  
 |name_kana|`string`|路線名称のひらがな表記|括弧など記号も含む （[詳細](/Seo-4d696b75/station_database/wiki/stations#名称のかな表記)）|  
 |name_formal|`string\|undefined`|路線の正式名|nameと一致の場合は省略|  
