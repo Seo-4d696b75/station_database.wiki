@@ -24,4 +24,16 @@
 
 codeとは異なり、別バージョンのデータセット間でも同じidなら同一の路線・駅を指します（定常性を保証します）。
 
-独自に追加された属性でフォーマットは６桁の16進数`[0-9a-f]{6}`です。新しい路線・駅を追加する際にランダムに決定します。
+路線・駅idはそれぞれ１始まりの連番であり、駅メモ公式の定義に準じます。
+
+（例）公式Webサイトの「駅の思い出」ページのURLに対応しています
+
+- 駅id: https://ekimemo.com/database/station/{id}/activity 
+- 路線id: https://ekimemo.com/database/line/{id} 
+
+
+> [!IMPORTANT]
+> 
+> [version 20250430](https://github.com/Seo-4d696b75/station_database/releases/tag/v20250430)にてidを独自定義`[0-9a-f]{6}`から変更しました。
+> それ以前のバージョンのidとは互換性が無いので注意してください。
+
