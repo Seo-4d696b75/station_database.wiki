@@ -21,4 +21,8 @@
 ## テストの実施
 
 全部の路線・駅（総数10000程度）のページをダウンロードする必要がありますが、Webサーバーに負荷をかけないように十分な配慮が必要です. 
-そのため実行に時間がかかりテストの自動・定期実行はありません.  
+
+- [downloadワークフロー](https://github.com/Seo-4d696b75/station_database/actions/workflows/download.yml)が定期的・低頻度（月1回）にHTMLファイルをダウンロードしてキャッシュ保存
+- [ekimemoワークフロー（テスト本体）](https://github.com/Seo-4d696b75/station_database/actions/workflows/ekimemo.yml)はキャッシュされたデータを利用して実行
+  - データ更新時
+  - 定期的（毎月1日）
